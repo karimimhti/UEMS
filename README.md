@@ -7,12 +7,24 @@ A university event management system built with FastAPI, React, TypeScript, and 
 - **Backend:** Python, FastAPI, SQLAlchemy
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS
 - **Database:** PostgreSQL
+- **Database Migrations:** Alembic
+- **Testing:** Pytest
 
 ## Requirements
 
 - Python 3.10+
 - Node.js and npm
 - PostgreSQL
+
+## Features
+
+- User authentication and role management
+- Event creation and management
+- Event registration and cancellation
+- Capacity management and waiting lists
+- Student and organizer dashboards
+- Event search and filtering
+- Admin user management
 
 ## Installation & Setup
 
@@ -37,13 +49,13 @@ Create and activate a virtual environment:
 python -m venv .venv
 ```
 
-Windows:
+**Windows:**
 
-```powershell
+```bash
 .venv\Scripts\activate
 ```
 
-Linux / macOS:
+**Linux / macOS:**
 
 ```bash
 source .venv/bin/activate
@@ -55,7 +67,9 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Configure environment variables in `.env` using `.env.example`.
+Configure environment variables using `.env.example` as a reference and save them in a `.env` file.
+
+#### Database Setup
 
 Initialize Alembic:
 
@@ -71,19 +85,19 @@ Generate the initial migration:
 alembic revision --autogenerate -m "Initial migration"
 ```
 
-Run database migrations:
+Apply migrations:
 
 ```bash
 alembic upgrade head
 ```
 
-Create an admin account:
+#### Create Admin Account
 
 ```bash
 python -m scripts.create_admin
 ```
 
-Start the FastAPI server:
+#### Run Backend
 
 ```bash
 uvicorn app.main:app --reload
@@ -113,12 +127,43 @@ Start the development server:
 npm run dev
 ```
 
-## Features
+## Testing
 
-- User authentication and role management
-- Event creation and management
-- Event registration and cancellation
-- Capacity management and waiting lists
-- Student and organizer dashboards
-- Event search and filtering
-- Admin user management
+Backend tests are written using `pytest` and run against a separate PostgreSQL test database.
+
+### 1. Create Test Database
+
+Create a dedicated database in PostgreSQL:
+
+```sql
+CREATE DATABASE uems_db_test;
+```
+
+### 2. Configure Test Database
+
+Add the following variable to your backend `.env` file:
+
+```env
+DATABASE_TEST_URL=postgresql+psycopg2://user:password@localhost:5433/uems_db_test
+```
+
+Make sure the test database is separate from the main application database.
+
+### 3. Run Tests
+
+Navigate to the backend-fastapi directory, activate the virtual environment, and run:
+
+```bash
+pytest -v
+```
+
+To run a specific test module:
+
+```bash
+pytest tests/test_auth.py -v
+pytest tests/test_admin.py -v
+pytest tests/test_events.py -v
+pytest tests/test_registrations.py -v
+```
+
+The test suite covers authentication, user management, event management, registrations, capacity constraints, and waiting-list behavior.
