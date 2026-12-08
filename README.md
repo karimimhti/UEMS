@@ -107,8 +107,6 @@ Install dependencies:
 npm install
 ```
 
-Configure the environment variables if required.
-
 Start the development server:
 
 ```bash
