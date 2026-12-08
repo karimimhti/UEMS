@@ -6,7 +6,5 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-alembic/
-alembic.ini
 node_modules/
 .vscode/*
