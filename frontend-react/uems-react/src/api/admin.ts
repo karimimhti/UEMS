@@ -88,11 +88,11 @@ export async function updateUserActive(
   });
 }
 
-export async function deleteUser(userId: number): Promise<void> {
-  return apiRequest<void>(`/admin/users/${userId}`, {
-    method: "DELETE",
-  });
-}
+// export async function deleteUser(userId: number): Promise<void> {
+//   return apiRequest<void>(`/admin/users/${userId}`, {
+//     method: "DELETE",
+//   });
+// }
 
 export async function removeRegistration(
   registrationId: number,
