@@ -91,7 +91,7 @@ export default function UserTable({
             <thead className="bg-gray-50 text-gray-500">
               <tr>
                 <th className="px-5 py-4 font-medium">کاربر</th>
-                <th className="px-5 py-4 font-medium">شماره دانشجویی</th>
+                {/* <th className="px-5 py-4 font-medium">شماره دانشجویی</th> */}
                 <th className="px-5 py-4 font-medium">کد ملی</th>
                 <th className="px-5 py-4 font-medium">شماره تلفن</th>
                 <th className="px-5 py-4 font-medium">اطلاعات آموزشی</th>
@@ -125,13 +125,13 @@ export default function UserTable({
                     </td>
 
                     {/* Student Number */}
-                    <td className="px-5 py-4 text-gray-700 text-[13px]">
+                    {/* <td className="px-5 py-4 text-gray-700 text-[13px]">
                       {isAdmin ? (
                         <span className="text-gray-400">ثبت نشده</span>
                       ) : (
                         user.student_number || "ثبت نشده"
                       )}
-                    </td>
+                    </td> */}
 
                     {/* National Code */}
                     <td className="px-5 py-4 text-gray-700 text-[13px]">
