@@ -16,7 +16,7 @@ import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
-
+import { register as registerUser } from "../api/auth";
 import { AlertMessage } from "../components/AlertMessage";
 import {
   faculties,
@@ -196,34 +196,8 @@ export default function RegisterPage() {
         field_of_study: data.field_of_study,
       };
 
-      const response = await fetch("/api/v1/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const result = await registerUser(payload);
 
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok) {
-        const detail = result?.detail;
-
-        let errorMessage = "ثبت‌ نام انجام نشد. لطفاً دوباره تلاش کنید.";
-
-        if (typeof detail === "string") {
-          errorMessage = detail;
-        } else if (Array.isArray(detail)) {
-          errorMessage = detail
-            .map((item) => item.msg)
-            .filter(Boolean)
-            .join(" - ");
-        }
-
-        throw new Error(errorMessage);
-      }
-
-      // Navigate to login with backend success message
       navigate("/login", {
         state: {
           successMessage: result.message,
@@ -233,7 +207,7 @@ export default function RegisterPage() {
       setError("root.server", {
         type: "server",
         message:
-          error instanceof Error ? error.message : "خطای غیرمنتظره‌ای رخ داد.",
+          error instanceof Error ? error.message : "خطای غیر منتظره‌ای رخ داد.",
       });
     } finally {
       setIsSubmitting(false);
