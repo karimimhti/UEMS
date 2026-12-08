@@ -30,6 +30,9 @@ A university event management system built with FastAPI, React, TypeScript, and 
 
 ### Admin
 
+- Create and manage all events.
+- Edit event information and capacity.
+- Cancel any event.
 - Manage users and assign roles.
 - Activate or deactivate user accounts.
 - View registered users.
@@ -45,10 +48,11 @@ A university event management system built with FastAPI, React, TypeScript, and 
 
 ### Organizer
 
-- Create and manage events.
-- Edit event information and capacity.
-- Cancel events.
-- View event participants.
+- Create and manage their own events.
+- Edit information and capacity of their own events.
+- Cancel their own events.
+- View participants of their own events.
+- Remove participants from their own events.
 
 ## Demo Accounts
 
