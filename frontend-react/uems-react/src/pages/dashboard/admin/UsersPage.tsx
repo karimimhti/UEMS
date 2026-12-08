@@ -9,7 +9,6 @@ import {
   UserShield,
   UsersRound,
 } from "lucide-react";
-
 import {
   // deleteUser,
   getUsers,
@@ -24,6 +23,7 @@ import UserTable from "../../../components/dashboard/admin/UsersTable";
 import type { UserActionType } from "../../../components/dashboard/admin/UserActionModal";
 import UserActionModal from "../../../components/dashboard/admin/UserActionModal";
 
+import { AlertMessage } from "../../../components/AlertMessage";
 import UserFilters from "../../../components/dashboard/admin/UserFilters";
 import UserStats from "../../../components/dashboard/admin/UserStats";
 import { useAuthStore } from "../../../stores/authStore";
@@ -54,6 +54,11 @@ export default function UsersPage() {
     organizers: 0,
     students: 0,
   });
+  const [notification, setNotification] = useState<{
+    type: "success" | "error";
+    title: string;
+    message: string;
+  } | null>(null);
 
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState<UserRole | "">("");
@@ -132,7 +137,6 @@ export default function UsersPage() {
     setActionModal({ type, user });
   };
 
-  // بستن مودال
   const closeActionModal = () => {
     if (actionModal && processingUserId === actionModal.user.id) {
       return;
@@ -155,6 +159,9 @@ export default function UsersPage() {
     try {
       setProcessingUserId(user.id);
       setModalError("");
+      setNotification(null);
+
+      let successMessage = "";
 
       switch (type) {
         case "role": {
@@ -170,42 +177,52 @@ export default function UsersPage() {
           );
 
           await loadStats();
+
+          successMessage = `نقش ${user.first_name} ${user.last_name} با موفقیت به ${
+            newRole === "organizer" ? "برگزارکننده" : "دانشجو"
+          } تغییر کرد.`;
+
           break;
         }
 
         case "active": {
+          const newActiveStatus = !user.is_active;
+
           const updatedUser = await updateUserActive(user.id, {
-            is_active: !user.is_active,
+            is_active: newActiveStatus,
           });
 
           setUsers((prev) =>
             prev.map((item) => (item.id === user.id ? updatedUser : item)),
           );
 
+          successMessage = newActiveStatus
+            ? `حساب کاربری ${user.first_name} ${user.last_name} با موفقیت فعال شد.`
+            : `حساب کاربری ${user.first_name} ${user.last_name} با موفقیت غیرفعال شد.`;
+
           break;
         }
-
-        // case "delete": {
-        //   await deleteUser(user.id);
-
-        //   const isLastItem = users.length === 1 && page > 0;
-
-        //   if (isLastItem) {
-        //     setPage((prev) => prev - 1);
-        //   } else {
-        //     await loadUsers();
-        //   }
-
-        //   await loadStats();
-        //   break;
-        // }
       }
 
       setActionModal(null);
       setModalError("");
+
+      setNotification({
+        type: "success",
+        title: "عملیات موفق",
+        message: successMessage,
+      });
     } catch (err) {
       console.error(err);
-      setModalError("انجام عملیات با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
+
+      setActionModal(null);
+      setModalError("");
+
+      setNotification({
+        type: "error",
+        title: "عملیات ناموفق",
+        message: "انجام عملیات با خطا مواجه شد. لطفاً دوباره تلاش کنید.",
+      });
     } finally {
       setProcessingUserId(null);
     }
@@ -288,6 +305,18 @@ export default function UsersPage() {
           setPage(0);
         }}
       />
+
+      {/* Notifications */}
+      {notification && (
+        <AlertMessage
+          type={notification.type}
+          title={notification.title}
+          message={notification.message}
+          onClose={() => setNotification(null)}
+          duration={3000}
+          maxWidth="max-w-full"
+        />
+      )}
 
       {/* Error */}
       {error && (

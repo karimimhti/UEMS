@@ -23,6 +23,7 @@ import type { EventStatsData } from "../../../components/dashboard/events/EventS
 import EventStats from "../../../components/dashboard/events/EventStats";
 
 import { ApiError } from "../../../api/client";
+import { AlertMessage } from "../../../components/AlertMessage";
 import EventCancelModal from "../../../components/dashboard/events/EventCancelModal";
 import EventFilters from "../../../components/dashboard/events/EventFilters";
 import EventFormModal from "../../../components/dashboard/events/EventFormModal";
@@ -45,6 +46,11 @@ export default function EventsPage() {
     completed: 0,
     cancelled: 0,
   });
+  const [notification, setNotification] = useState<{
+    type: "success" | "error";
+    title: string;
+    message: string;
+  } | null>(null);
   const [mineOnly, setMineOnly] = useState(false);
   const [cancelModalEvent, setCancelModalEvent] =
     useState<EventWithCapacity | null>(null);
@@ -176,17 +182,39 @@ export default function EventsPage() {
     try {
       setIsSubmitting(true);
       setActionError("");
+      setNotification(null);
 
       if (formModal?.mode === "create") {
         await createEvent(payload);
+
+        setNotification({
+          type: "success",
+          title: "عملیات موفق",
+          message: "رویداد جدید با موفقیت ایجاد شد.",
+        });
       } else if (formModal?.mode === "edit" && formModal.event) {
         await updateEvent(formModal.event.id, payload);
+
+        setNotification({
+          type: "success",
+          title: "عملیات موفق",
+          message: "اطلاعات رویداد با موفقیت ویرایش شد.",
+        });
       }
 
       setFormModal(null);
       await Promise.all([loadEvents(), loadStats()]);
     } catch (err) {
       console.error("Event form submission error:", err);
+
+      setNotification({
+        type: "error",
+        title: "عملیات ناموفق",
+        message:
+          err instanceof ApiError
+            ? err.message
+            : "ذخیره اطلاعات رویداد با خطا مواجه شد.",
+      });
 
       throw err;
     } finally {
@@ -207,20 +235,32 @@ export default function EventsPage() {
     try {
       setProcessingEventId(event.id);
       setCancelError("");
+      setNotification(null);
 
       await cancelEvent(event.id);
 
       setCancelModalEvent(null);
 
+      setNotification({
+        type: "success",
+        title: "عملیات موفق",
+        message: `رویداد «${event.title}» با موفقیت لغو شد.`,
+      });
+
       await Promise.all([loadEvents(), loadStats()]);
     } catch (err) {
       console.error("Event cancellation failed:", err);
 
-      if (err instanceof ApiError) {
-        setCancelError(err.message);
-      } else {
-        setCancelError("خطای غیر منتظره‌ای هنگام لغو رویداد رخ داد.");
-      }
+      setCancelModalEvent(null);
+
+      setNotification({
+        type: "error",
+        title: "عملیات ناموفق",
+        message:
+          err instanceof ApiError
+            ? err.message
+            : "خطای غیر منتظره‌ای هنگام لغو رویداد رخ داد.",
+      });
     } finally {
       setProcessingEventId(null);
     }
@@ -263,6 +303,7 @@ export default function EventsPage() {
     try {
       setProcessingRegistrationId(registrationToRemove);
       setRemoveRegistrationError("");
+      setNotification(null);
 
       await removeRegistration(registrationToRemove);
 
@@ -272,16 +313,25 @@ export default function EventsPage() {
       await loadEvents();
 
       setRegistrationToRemove(null);
+
+      setNotification({
+        type: "success",
+        title: "عملیات موفق",
+        message: "ثبت ‌نام شرکت ‌کننده با موفقیت حذف شد.",
+      });
     } catch (err) {
       console.error("Removing registration failed:", err);
 
-      if (err instanceof ApiError) {
-        setRemoveRegistrationError(err.message);
-      } else {
-        setRemoveRegistrationError(
-          "خطای غیر منتظره‌ای هنگام حذف ثبت‌ نام رخ داد.",
-        );
-      }
+      setRegistrationToRemove(null);
+
+      setNotification({
+        type: "error",
+        title: "عملیات ناموفق",
+        message:
+          err instanceof ApiError
+            ? err.message
+            : "خطای غیر منتظره‌ای هنگام حذف ثبت‌نام رخ داد.",
+      });
     } finally {
       setProcessingRegistrationId(null);
     }
@@ -356,6 +406,18 @@ export default function EventsPage() {
           setPage(0);
         }}
       />
+
+      {/* Notifications */}
+      {notification && (
+        <AlertMessage
+          type={notification.type}
+          title={notification.title}
+          message={notification.message}
+          onClose={() => setNotification(null)}
+          duration={3000}
+          maxWidth="max-w-full"
+        />
+      )}
 
       {/* Action Error */}
       {actionError && (
