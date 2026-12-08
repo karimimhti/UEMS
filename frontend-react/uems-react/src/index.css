@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+body {
+  font-family: Vazirmatn, sans-serif !important;
+  font-size: 14px;
+}
+
+.nsdp-input-action.nsdp-trigger {
+  background-color: #fff;
+  transition: color 0.2s;
+}
+
+.nsdp-input-action.nsdp-trigger:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.nsdp-input-action.nsdp-clear {
+  background-color: #fff;
+  transition: color 0.2s;
+}
+
+.nsdp-input-action.nsdp-clear:hover {
+  background-color: #f3f4f6 !important;
+}
+
+label {
+  font-size: 13px !important;
+}
