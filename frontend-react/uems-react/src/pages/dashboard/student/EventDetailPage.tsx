@@ -7,7 +7,6 @@ import {
   Clock,
   Clock3,
   MapPin,
-  RefreshCw,
   UserRound,
   X,
   XCircle,
@@ -195,9 +194,10 @@ export default function EventDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-24 text-sm text-gray-500">
-        <RefreshCw size={18} className="ml-2 animate-spin" />
-        در حال دریافت اطلاعات رویداد...
+      <div className="flex items-center justify-center">
+        <div className="py-16 text-sm text-gray-500">
+          در حال دریافت اطلاعات...
+        </div>
       </div>
     );
   }

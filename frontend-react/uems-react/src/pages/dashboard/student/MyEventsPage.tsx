@@ -168,8 +168,8 @@ export default function MyEventsPage() {
       )}
 
       {loading ? (
-        <div className="py-16 text-center text-sm text-gray-500">
-          در حال دریافت ثبت‌ نام‌ ها...
+        <div className="py-16 text-center text-gray-500">
+          در حال دریافت اطلاعات...
         </div>
       ) : filteredRegistrations.length === 0 ? (
         <div className="rounded-md border border-gray-200 bg-white py-16 text-center flex flex-col items-center">
