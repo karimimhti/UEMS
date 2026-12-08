@@ -28,7 +28,7 @@ cd UEMS
 Navigate to the backend directory:
 
 ```bash
-cd backend
+cd backend-fastapi
 ```
 
 Create and activate a virtual environment:
@@ -98,7 +98,7 @@ API documentation:
 Open a new terminal and navigate to the frontend directory:
 
 ```bash
-cd frontend
+cd frontend-react
 ```
 
 Install dependencies:
