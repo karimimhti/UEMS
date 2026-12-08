@@ -114,8 +114,7 @@ export default function EventParticipantsModal({
 
         <div className="overflow-y-auto min-h-[75vh] p-5">
           {isLoading ? (
-            <div className="py-12 flex items-center justify-center gap-2 text-gray-500">
-              <RefreshCw size={19} className="animate-spin" />
+            <div className="py-16 text-center text-gray-500">
               در حال دریافت اطلاعات...
             </div>
           ) : participants.length === 0 ? (

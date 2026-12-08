@@ -26,6 +26,40 @@ A university event management system built with FastAPI, React, TypeScript, and 
 - Event search and filtering
 - Admin user management
 
+## User Roles
+
+### Admin
+
+- Manage users and assign roles.
+- Activate or deactivate user accounts.
+- View registered users.
+- Remove event registrations.
+
+### Student
+
+- Browse and search events.
+- View event details and available capacity.
+- Register for events and cancel registrations.
+- Join waiting lists when events are full.
+- View personal registrations and their status.
+
+### Organizer
+
+- Create and manage events.
+- Edit event information and capacity.
+- Cancel events.
+- View event participants.
+
+## Demo Accounts
+
+The following test accounts can be used to explore the system:
+
+| Role      | Email                   | Password        |
+| --------- | ----------------------- | --------------- |
+| Admin     | `karimi@example.com`    | `Admin123!`     |
+| Student   | `student@example.com`   | `Student123!`   |
+| Organizer | `organizer@example.com` | `Organizer123!` |
+
 ## Installation & Setup
 
 ### 1. Clone the Repository
@@ -71,7 +105,7 @@ Configure environment variables using `.env.example` as a reference and save the
 
 #### Database Setup
 
-Initialize Alembic:
+Initialize Alembic (only if it has not already been initialized):
 
 ```bash
 alembic init alembic
@@ -151,7 +185,7 @@ Make sure the test database is separate from the main application database.
 
 ### 3. Run Tests
 
-Navigate to the backend-fastapi directory, activate the virtual environment, and run:
+Navigate to the `backend-fastapi` directory, activate the virtual environment, and run:
 
 ```bash
 pytest -v

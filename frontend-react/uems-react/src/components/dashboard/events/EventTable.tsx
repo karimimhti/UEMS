@@ -9,7 +9,6 @@ import {
   Clock,
   Edit3,
   MapPin,
-  RefreshCw,
   Users,
 } from "lucide-react";
 import type { EventStatus, EventWithCapacity } from "../../../api/event";
@@ -101,8 +100,7 @@ export default function EventsTable({
       </div>
 
       {isLoading ? (
-        <div className="py-16 flex items-center justify-center gap-2 text-gray-500">
-          <RefreshCw size={20} className="animate-spin" />
+        <div className="py-16 text-center text-gray-500">
           در حال دریافت اطلاعات...
         </div>
       ) : events.length === 0 ? (
