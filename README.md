@@ -19,7 +19,7 @@ A university event management system built with FastAPI, React, TypeScript, and 
 ### 1. Clone the Repository
 
 ```bash
-git clone [<repository-url>](https://github.com/karimimhti/UEMS.git)
+git clone https://github.com/karimimhti/UEMS.git
 cd UEMS
 ```
 
