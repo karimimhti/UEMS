@@ -14,7 +14,7 @@ import { useAuthStore } from "../../stores/authStore";
 
 const roleTitles = {
   student: "دانشجو",
-  organizer: "برگزارکننده",
+  organizer: "برگزار کننده",
   admin: "مدیر سیستم",
 };
 

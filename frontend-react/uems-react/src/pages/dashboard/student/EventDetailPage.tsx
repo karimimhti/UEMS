@@ -67,6 +67,7 @@ export default function EventDetailPage() {
   const [registration, setRegistration] = useState<MyRegistration | null>(null);
 
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [processing, setProcessing] = useState(false);
 
   const [error, setError] = useState("");
@@ -78,40 +79,52 @@ export default function EventDetailPage() {
 
   const id = Number(eventId);
 
-  const loadData = useCallback(async () => {
-    if (!Number.isInteger(id) || id <= 0) {
-      setError("شناسه رویداد معتبر نیست.");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setError("");
-
-      const eventData = await getEvent(id);
-      setEvent(eventData);
-
-      if (isAuthenticated) {
-        const registrations = await getMyRegistrations();
-
-        const currentRegistration =
-          registrations.find((item) => item.event_id === id) ?? null;
-
-        setRegistration(currentRegistration);
-      } else {
-        setRegistration(null);
+  const loadData = useCallback(
+    async (options?: { silent?: boolean }) => {
+      if (!Number.isInteger(id) || id <= 0) {
+        setError("شناسه رویداد معتبر نیست.");
+        setLoading(false);
+        return;
       }
-    } catch (err) {
-      setError(
-        err instanceof ApiError
-          ? err.message
-          : "دریافت اطلاعات رویداد با خطا مواجه شد.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [id, isAuthenticated]);
+
+      try {
+        if (options?.silent) {
+          setRefreshing(true);
+        } else {
+          setLoading(true);
+        }
+
+        setError("");
+
+        const eventData = await getEvent(id);
+        setEvent(eventData);
+
+        if (isAuthenticated) {
+          const registrations = await getMyRegistrations();
+
+          const currentRegistration =
+            registrations.find((item) => item.event_id === id) ?? null;
+
+          setRegistration(currentRegistration);
+        } else {
+          setRegistration(null);
+        }
+      } catch (err) {
+        setError(
+          err instanceof ApiError
+            ? err.message
+            : "دریافت اطلاعات رویداد با خطا مواجه شد.",
+        );
+      } finally {
+        if (options?.silent) {
+          setRefreshing(false);
+        } else {
+          setLoading(false);
+        }
+      }
+    },
+    [id, isAuthenticated],
+  );
 
   useEffect(() => {
     void loadData();
@@ -138,13 +151,13 @@ export default function EventDetailPage() {
 
       const result = await registerEvent(event.id);
 
-      await loadData();
-
       setSuccessMessage(
         result.status === "confirmed"
           ? "ثبت‌ نام شما با موفقیت انجام شد."
           : "ظرفیت رویداد تکمیل است؛ شما به صف انتظار اضافه شدید.",
       );
+
+      await loadData({ silent: true });
     } catch (err) {
       setActionError(
         err instanceof ApiError ? err.message : "ثبت‌ نام با خطا مواجه شد.",
@@ -170,10 +183,12 @@ export default function EventDetailPage() {
       setSuccessMessage("");
 
       await cancelRegistration(event.id);
-      await loadData();
+
+      setSuccessMessage("ثبت‌ نام شما با موفقیت لغو شد.");
 
       setIsCancelModalOpen(false);
-      setSuccessMessage("ثبت‌ نام شما با موفقیت لغو شد.");
+
+      await loadData({ silent: true });
     } catch (err) {
       setCancelError(
         err instanceof ApiError ? err.message : "لغو ثبت‌ نام با خطا مواجه شد.",
@@ -189,8 +204,6 @@ export default function EventDetailPage() {
     setIsCancelModalOpen(false);
     setCancelError("");
   };
-
-  // Loading
 
   if (loading) {
     return (
@@ -259,7 +272,6 @@ export default function EventDetailPage() {
 
         {actionError && (
           <div className="space-y-2">
-            \
             <AlertMessage1
               type="error"
               message={actionError}
@@ -318,6 +330,12 @@ export default function EventDetailPage() {
                 hasStarted={hasStarted}
                 isFull={isFull}
               />
+
+              {refreshing && (
+                <span className="text-xs text-gray-400">
+                  در حال بروزرسانی...
+                </span>
+              )}
             </div>
 
             <h1 className="text-xl font-bold text-gray-800">{event.title}</h1>

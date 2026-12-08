@@ -179,7 +179,7 @@ export default function UsersPage() {
           await loadStats();
 
           successMessage = `نقش ${user.first_name} ${user.last_name} با موفقیت به ${
-            newRole === "organizer" ? "برگزارکننده" : "دانشجو"
+            newRole === "organizer" ? "برگزار کننده" : "دانشجو"
           } تغییر کرد.`;
 
           break;
