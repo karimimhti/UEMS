@@ -322,8 +322,14 @@ export default function EventDetailPage() {
             <div className="mt-5 grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 sm:grid-cols-2">
               <InfoItem
                 icon={<CalendarDays size={18} />}
-                label="تاریخ برگزاری"
+                label="تاریخ شروع"
                 value={formatDate(event.start_time)}
+              />
+
+              <InfoItem
+                icon={<CalendarDays size={18} />}
+                label="تاریخ پایان"
+                value={formatDate(event.end_time)}
               />
 
               <InfoItem
