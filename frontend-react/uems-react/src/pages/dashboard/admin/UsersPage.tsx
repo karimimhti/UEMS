@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import {
-  deleteUser,
+  // deleteUser,
   getUsers,
   updateUserActive,
   updateUserRole,
@@ -185,20 +185,20 @@ export default function UsersPage() {
           break;
         }
 
-        case "delete": {
-          await deleteUser(user.id);
+        // case "delete": {
+        //   await deleteUser(user.id);
 
-          const isLastItem = users.length === 1 && page > 0;
+        //   const isLastItem = users.length === 1 && page > 0;
 
-          if (isLastItem) {
-            setPage((prev) => prev - 1);
-          } else {
-            await loadUsers();
-          }
+        //   if (isLastItem) {
+        //     setPage((prev) => prev - 1);
+        //   } else {
+        //     await loadUsers();
+        //   }
 
-          await loadStats();
-          break;
-        }
+        //   await loadStats();
+        //   break;
+        // }
       }
 
       setActionModal(null);
