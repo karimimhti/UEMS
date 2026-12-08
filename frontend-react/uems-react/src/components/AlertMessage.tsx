@@ -1,6 +1,7 @@
 // src/components/AlertMessage.tsx
 
-import { AlertCircle, CheckCircle2, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, X, XCircle } from "lucide-react";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 type AlertMessageProps = {
@@ -100,6 +101,61 @@ export function AlertMessage({
           }`}
           style={{ width: `${progress}%` }}
         />
+      </div>
+    </div>
+  );
+}
+
+export function AlertMessage1({
+  type,
+  message,
+  action,
+  onClose,
+}: {
+  type: "error" | "success";
+  message: string;
+  action?: ReactNode;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      onClose();
+    }, 3000);
+
+    return () => window.clearTimeout(timeout);
+  }, [message, onClose]);
+
+  const styles = {
+    error: "border-red-200 bg-red-50 text-red-700",
+    success: "border-green-200 bg-green-50 text-green-700",
+  };
+
+  return (
+    <div
+      role="alert"
+      className={`flex items-center justify-between gap-3 rounded-md border p-3 text-sm ${styles[type]}`}
+    >
+      <div className="flex min-w-0 items-center gap-2">
+        {type === "error" ? (
+          <XCircle size={18} className="shrink-0" />
+        ) : (
+          <CheckCircle2 size={18} className="shrink-0" />
+        )}
+
+        <span className="break-words">{message}</span>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-3">
+        {action}
+
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="بستن پیام"
+          className="cursor-pointer rounded p-1 transition hover:bg-black/5"
+        >
+          <X size={17} />
+        </button>
       </div>
     </div>
   );

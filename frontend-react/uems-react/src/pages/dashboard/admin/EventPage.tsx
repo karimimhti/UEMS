@@ -23,7 +23,7 @@ import type { EventStatsData } from "../../../components/dashboard/events/EventS
 import EventStats from "../../../components/dashboard/events/EventStats";
 
 import { ApiError } from "../../../api/client";
-import { AlertMessage } from "../../../components/AlertMessage";
+import { AlertMessage1 } from "../../../components/AlertMessage";
 import EventCancelModal from "../../../components/dashboard/events/EventCancelModal";
 import EventFilters from "../../../components/dashboard/events/EventFilters";
 import EventFormModal from "../../../components/dashboard/events/EventFormModal";
@@ -409,13 +409,10 @@ export default function EventsPage() {
 
       {/* Notifications */}
       {notification && (
-        <AlertMessage
+        <AlertMessage1
           type={notification.type}
-          title={notification.title}
           message={notification.message}
           onClose={() => setNotification(null)}
-          duration={3000}
-          maxWidth="max-w-full"
         />
       )}
 

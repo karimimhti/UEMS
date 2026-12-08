@@ -23,7 +23,7 @@ import UserTable from "../../../components/dashboard/admin/UsersTable";
 import type { UserActionType } from "../../../components/dashboard/admin/UserActionModal";
 import UserActionModal from "../../../components/dashboard/admin/UserActionModal";
 
-import { AlertMessage } from "../../../components/AlertMessage";
+import { AlertMessage1 } from "../../../components/AlertMessage";
 import UserFilters from "../../../components/dashboard/admin/UserFilters";
 import UserStats from "../../../components/dashboard/admin/UserStats";
 import { useAuthStore } from "../../../stores/authStore";
@@ -308,13 +308,10 @@ export default function UsersPage() {
 
       {/* Notifications */}
       {notification && (
-        <AlertMessage
+        <AlertMessage1
           type={notification.type}
-          title={notification.title}
           message={notification.message}
           onClose={() => setNotification(null)}
-          duration={3000}
-          maxWidth="max-w-full"
         />
       )}
 

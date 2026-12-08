@@ -8,7 +8,6 @@ import {
   Clock3,
   MapPin,
   UserRound,
-  X,
   XCircle,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -23,6 +22,7 @@ import {
   registerEvent,
   type MyRegistration,
 } from "../../../api/registrations";
+import { AlertMessage1 } from "../../../components/AlertMessage";
 import RegistrationCancelModal from "../../../components/dashboard/student/RegistrationCancelModal";
 import { useAuthStore } from "../../../stores/authStore";
 
@@ -237,38 +237,45 @@ export default function EventDetailPage() {
 
       {/* Messages */}
 
-      <div className="space-y-2">
+      <div>
         {error && (
-          <AlertMessage
-            type="error"
-            message={error}
-            action={
-              <button
-                type="button"
-                onClick={() => void loadData()}
-                className="shrink-0 cursor-pointer text-sm underline underline-offset-4"
-              >
-                تلاش مجدد
-              </button>
-            }
-            onClose={() => setError("")}
-          />
+          <div className="space-y-2">
+            <AlertMessage1
+              type="error"
+              message={error}
+              action={
+                <button
+                  type="button"
+                  onClick={() => void loadData()}
+                  className="shrink-0 cursor-pointer text-sm underline underline-offset-4"
+                >
+                  تلاش مجدد
+                </button>
+              }
+              onClose={() => setError("")}
+            />
+          </div>
         )}
 
         {actionError && (
-          <AlertMessage
-            type="error"
-            message={actionError}
-            onClose={() => setActionError("")}
-          />
+          <div className="space-y-2">
+            \
+            <AlertMessage1
+              type="error"
+              message={actionError}
+              onClose={() => setActionError("")}
+            />
+          </div>
         )}
 
         {successMessage && (
-          <AlertMessage
-            type="success"
-            message={successMessage}
-            onClose={() => setSuccessMessage("")}
-          />
+          <div className="space-y-2">
+            <AlertMessage1
+              type="success"
+              message={successMessage}
+              onClose={() => setSuccessMessage("")}
+            />
+          </div>
         )}
       </div>
 
@@ -500,63 +507,6 @@ export default function EventDetailPage() {
           onConfirm={() => void handleConfirmCancel()}
         />
       )}
-    </div>
-  );
-}
-
-// Alert Message
-
-function AlertMessage({
-  type,
-  message,
-  action,
-  onClose,
-}: {
-  type: "error" | "success";
-  message: string;
-  action?: ReactNode;
-  onClose: () => void;
-}) {
-  useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      onClose();
-    }, 3000);
-
-    return () => window.clearTimeout(timeout);
-  }, [message, onClose]);
-
-  const styles = {
-    error: "border-red-200 bg-red-50 text-red-700",
-    success: "border-green-200 bg-green-50 text-green-700",
-  };
-
-  return (
-    <div
-      role="alert"
-      className={`flex items-center justify-between gap-3 rounded-md border p-3 text-sm ${styles[type]}`}
-    >
-      <div className="flex min-w-0 items-center gap-2">
-        {type === "error" ? (
-          <XCircle size={18} className="shrink-0" />
-        ) : (
-          <CheckCircle2 size={18} className="shrink-0" />
-        )}
-
-        <span className="break-words">{message}</span>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-3">
-        {action}
-
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="بستن پیام"
-          className="cursor-pointer rounded p-1 transition hover:bg-black/5"
-        >
-          <X size={17} />
-        </button>
-      </div>
     </div>
   );
 }
