@@ -63,7 +63,7 @@ export default function UserTable({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-md overflow-hidden">
+    <div className="bg-white border border-dashed border-gray-200 rounded-md overflow-hidden">
       <div className="p-5 border-b border-gray-100 flex items-center justify-between">
         <h2 className="font-semibold text-gray-800">فهرست کاربران</h2>
 

@@ -144,7 +144,7 @@ export default function EventsPage() {
       )}
 
       {loading ? (
-        <div className="py-16 text-center text-gray-500">
+        <div className="rounded-md border border-dashed border-gray-300 bg-white py-16 text-center flex flex-col items-center text-gray-500">
           در حال دریافت اطلاعات...
         </div>
       ) : events.length === 0 ? (
