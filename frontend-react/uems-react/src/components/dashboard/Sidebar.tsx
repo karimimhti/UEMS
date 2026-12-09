@@ -73,7 +73,7 @@ export default function Sidebar({
         })}
       </nav>
 
-      <div className="p-4 border-t border-gray-100">
+      <div className="p-4 border-t border-gray-100 hidden lg:block">
         <button
           type="button"
           onClick={() => {
