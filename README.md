@@ -10,6 +10,70 @@ A university event management system built with FastAPI, React, TypeScript, and 
 - **Database Migrations:** Alembic
 - **Testing:** Pytest
 
+## Architecture
+
+The project follows a **Layered Architecture** with the Service Layer and Repository Pattern. This architecture separates responsibilities between different parts of the application and improves maintainability, testability, and scalability.
+
+### Backend Architecture
+
+The backend consists of the following layers:
+
+- **API Layer:** Defines RESTful endpoints and handles HTTP requests and responses using FastAPI.
+- **Service Layer:** Implements business logic and application rules, including event management, registration, capacity management, and waiting-list operations.
+- **Repository Layer:** Handles database operations and separates data access logic from business logic.
+- **Model Layer:** Defines database entities and relationships using SQLAlchemy.
+- **Schema Layer:** Handles request validation and response serialization using Pydantic.
+
+### Frontend Architecture
+
+The frontend follows a **Component-Based Architecture** using React and TypeScript.
+
+- **Pages:** Represent application pages and dashboards.
+- **Components:** Provide reusable UI elements.
+- **API Layer:** Centralizes communication with the backend REST API.
+- **State Management:** Uses React state and hooks to manage UI state.
+
+### Architecture Diagram
+
+The following diagram illustrates the overall architecture and communication between the frontend, backend layers, and database.
+
+```mermaid
+flowchart TB
+    subgraph Frontend["Frontend - React + TypeScript"]
+        UI["Pages & Components"]
+        API["API Client"]
+        UI --> API
+    end
+
+    subgraph Backend["Backend - FastAPI"]
+        ROUTER["API Layer<br/>Routes & Endpoints"]
+        SCHEMA["Schema Layer<br/>Pydantic"]
+        SERVICE["Service Layer<br/>Business Logic"]
+        REPO["Repository Layer<br/>Data Access"]
+        MODEL["Model Layer<br/>SQLAlchemy"]
+
+        ROUTER --> SERVICE
+        ROUTER -.-> SCHEMA
+        SERVICE --> REPO
+        REPO --> MODEL
+    end
+
+    DB[("PostgreSQL")]
+    MIGRATION["Alembic<br/>Database Migrations"]
+
+    API -->|"HTTP / REST"| ROUTER
+    MODEL --> DB
+    MIGRATION -.-> DB
+
+    classDef frontend fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef backend fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef database fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class UI,API frontend
+    class ROUTER,SCHEMA,SERVICE,REPO,MODEL backend
+    class DB,MIGRATION database
+```
+
 ## Requirements
 
 - Python 3.10+
@@ -58,11 +122,12 @@ A university event management system built with FastAPI, React, TypeScript, and 
 
 The following test accounts can be used to explore the system:
 
-| Role      | Email                   | Password        |
-| --------- | ----------------------- | --------------- |
-| Admin     | `karimi@example.com`    | `Admin123!`     |
-| Student   | `student@example.com`   | `Student123!`   |
-| Organizer | `organizer@example.com` | `Organizer123!` |
+| Role      | Email                 | Password        |
+| --------- | --------------------- | --------------- |
+| Admin     | `karimi@gmail.com`    | `Admin123!`     |
+| Student 1 | `student@gmail.com`   | `Student123!`   |
+| Student 2 | `student2@gmail.com`  | `Student123!`   |
+| Organizer | `organizer@gmail.com` | `Organizer123!` |
 
 ## Installation & Setup
 
@@ -109,21 +174,15 @@ Configure environment variables using `.env.example` as a reference and save the
 
 #### Database Setup
 
-Initialize Alembic (only if it has not already been initialized):
+Alembic is already configured in the project. You do not need to initialize it again.
 
-```bash
-alembic init alembic
-```
-
-Configure `alembic.ini` and `alembic/env.py` to use your database connection and SQLAlchemy models.
-
-Generate the initial migration:
+Generate a migration if you have made changes to the database models:
 
 ```bash
 alembic revision --autogenerate -m "Initial migration"
 ```
 
-Apply migrations:
+Apply database migrations:
 
 ```bash
 alembic upgrade head
