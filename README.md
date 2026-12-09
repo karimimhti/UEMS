@@ -74,6 +74,10 @@ flowchart TB
     class DB,MIGRATION database
 ```
 
+## Development with AI Assistance   ← اینجا
+
+This project was built with the support of AI assistants (ChatGPT and DeepSeek), used as **collaborative tools rather than autonomous coding agents**. Every AI-generated suggestion was reviewed, adapted, and validated through manual testing and automated tests before being integrated into the codebase.
+
 ## Requirements
 
 - Python 3.10+
