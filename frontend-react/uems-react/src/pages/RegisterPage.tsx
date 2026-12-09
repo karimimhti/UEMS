@@ -227,7 +227,7 @@ export default function RegisterPage() {
       className="min-h-screen flex flex-col items-center justify-center bg-gray-100 px-4 py-10"
     >
       {errors.root?.server && (
-        <div className="mb-2">
+        <div className="mb-2 w-full max-w-xl">
           <AlertMessage1
             type="error"
             message={errors.root.server.message ?? "خطای ناشناخته"}

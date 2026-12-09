@@ -130,7 +130,7 @@ export function LoginPage() {
     >
       {/* Success Message */}
       {successMessage && (
-        <div className="mb-2">
+        <div className="mb-2 w-full max-w-sm">
           <AlertMessage1
             type="success"
             message={successMessage}
