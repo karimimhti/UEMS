@@ -120,11 +120,16 @@ flowchart TB
 
 ## Demo Accounts
 
-The following test accounts can be used to explore the system:
+A live demo of the project is available online:
+
+- **Live Demo:** https://uems-1-3nfd.onrender.com
+- **API Documentation:** https://uems-hcvd.onrender.com/docs
+
+You can use the following accounts to try the demo:
 
 | Role      | Email                 | Password        |
 | --------- | --------------------- | --------------- |
-| Admin     | `admin@gmail.com`    | `Admin123!`     |
+| Admin     | `admin@gmail.com`     | `Admin123!`     |
 | Student 1 | `student@gmail.com`   | `Student123!`   |
 | Student 2 | `student2@gmail.com`  | `Student123!`   |
 | Organizer | `organizer@gmail.com` | `Organizer123!` |
