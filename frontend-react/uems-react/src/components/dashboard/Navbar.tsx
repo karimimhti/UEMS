@@ -131,7 +131,7 @@ export default function Navbar({
         </button>
 
         {isUserMenuOpen && (
-          <div className="absolute left-0 top-full mt-[11px] w-48 bg-white border border-gray-200 rounded-md rounded-t-none shadow-xs z-50">
+          <div className="absolute left-0 top-full mt-[0.7rem] w-48 bg-white border border-t-0 border-gray-200 rounded-md rounded-t-none shadow-xs z-50">
             {/* <div className="px-4 py-2.5">
               <p className="text-sm font-semibold text-gray-800">{userName}</p>
               <p className="text-[13px] text-gray-500 mt-1 text-left">
