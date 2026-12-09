@@ -124,7 +124,7 @@ The following test accounts can be used to explore the system:
 
 | Role      | Email                 | Password        |
 | --------- | --------------------- | --------------- |
-| Admin     | `karimi@gmail.com`    | `Admin123!`     |
+| Admin     | `admin@gmail.com`    | `Admin123!`     |
 | Student 1 | `student@gmail.com`   | `Student123!`   |
 | Student 2 | `student2@gmail.com`  | `Student123!`   |
 | Organizer | `organizer@gmail.com` | `Organizer123!` |
