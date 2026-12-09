@@ -227,12 +227,14 @@ export default function RegisterPage() {
       className="min-h-screen flex flex-col items-center justify-center bg-gray-100 px-4 py-10"
     >
       {errors.root?.server && (
-        <AlertMessage1
-          type="error"
-          message={errors.root.server.message ?? "خطای ناشناخته"}
-          onClose={closeServerError}
-          icon={false}
-        />
+        <div className="mb-2">
+          <AlertMessage1
+            type="error"
+            message={errors.root.server.message ?? "خطای ناشناخته"}
+            onClose={closeServerError}
+            icon={false}
+          />
+        </div>
       )}
 
       <div className="w-full max-w-xl border border-gray-200 bg-white rounded-md shadow-xs p-7">
