@@ -17,7 +17,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { register as registerUser } from "../api/auth";
-import { AlertMessage } from "../components/AlertMessage";
+import { AlertMessage1 } from "../components/AlertMessage";
 import {
   faculties,
   FIELD_TO_FACULTY,
@@ -232,13 +232,11 @@ export default function RegisterPage() {
     >
       {/* Server Error */}
       {errors.root?.server && (
-        <AlertMessage
+        <AlertMessage1
           type="error"
-          title="ثبت‌ نام ناموفق بود"
           message={errors.root.server.message ?? "خطای ناشناخته"}
           onClose={closeServerError}
-          duration={5000}
-          maxWidth="max-w-xl"
+          icon={false}
         />
       )}
 

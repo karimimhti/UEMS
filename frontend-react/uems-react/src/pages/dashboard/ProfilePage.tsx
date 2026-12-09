@@ -57,15 +57,15 @@ export default function ProfilePage() {
           />
 
           <ProfileRow
-            icon={<Mail size={18} />}
-            label="آدرس ایمیل"
-            value={user.email}
+            icon={<Phone size={18} />}
+            label="شماره تلفن"
+            value={user.phone_number}
           />
 
           <ProfileRow
-            icon={<GraduationCap size={18} />}
-            label="شماره دانشجویی"
-            value={user.student_number}
+            icon={<Mail size={18} />}
+            label="آدرس ایمیل"
+            value={user.email}
           />
 
           <ProfileRow
@@ -75,15 +75,15 @@ export default function ProfilePage() {
           />
 
           <ProfileRow
-            icon={<ShieldCheck size={18} />}
-            label="نقش کاربری"
-            value={roleTitle}
+            icon={<GraduationCap size={18} />}
+            label="شماره دانشجویی"
+            value={user.student_number}
           />
 
           <ProfileRow
-            icon={<Phone size={18} />}
-            label="شماره تلفن"
-            value={user.phone_number}
+            icon={<ShieldCheck size={18} />}
+            label="نقش کاربری"
+            value={roleTitle}
           />
         </div>
       </section>
@@ -101,7 +101,7 @@ function ProfileRow({ icon, label, value }: ProfileRowProps) {
   return (
     <div className="flex items-center justify-between gap-4 px-6 py-4">
       <div className="flex items-center gap-2 text-gray-400">
-        {icon}
+        {/* {icon} */}
         <span className="text-xs">{label}</span>
       </div>
 

@@ -33,12 +33,15 @@ export default function DashboardLayout({
 
   return (
     <div dir="rtl" className="h-screen bg-gray-100 flex overflow-hidden">
-      {/* Desktop Sidebar */}
       <div className="hidden lg:block shrink-0 h-full overflow-y-auto">
-        <Sidebar role={role} userName={userName} onLogout={onLogout} />
+        <Sidebar
+          role={role}
+          userName={userName}
+          onLogout={onLogout}
+          onClose={() => setSidebarOpen(false)}
+        />
       </div>
 
-      {/* Mobile Sidebar */}
       <div
         className={`fixed inset-0 z-50 lg:hidden transition-all duration-200 ${
           sidebarOpen
@@ -58,7 +61,12 @@ export default function DashboardLayout({
             sidebarOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <Sidebar role={role} userName={userName} onLogout={onLogout} />
+          <Sidebar
+            role={role}
+            userName={userName}
+            onLogout={onLogout}
+            onClose={() => setSidebarOpen(false)}
+          />
 
           <button
             type="button"
@@ -70,7 +78,6 @@ export default function DashboardLayout({
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col h-full">
         <Navbar
           userName={userName}

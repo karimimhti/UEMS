@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 
-import { AlertMessage } from "../components/AlertMessage";
+import { AlertMessage1 } from "../components/AlertMessage";
 import { useAuthStore } from "../stores/authStore";
 
 // Validation Schema
@@ -130,24 +130,26 @@ export function LoginPage() {
     >
       {/* Success Message */}
       {successMessage && (
-        <AlertMessage
-          type="success"
-          title="عملیات موفق"
-          message={successMessage}
-          onClose={() => setSuccessMessage(null)}
-          duration={5000}
-        />
+        <div className="mb-2">
+          <AlertMessage1
+            type="success"
+            message={successMessage}
+            onClose={() => setSuccessMessage(null)}
+            icon={false}
+          />
+        </div>
       )}
 
       {/* Server Error */}
       {errors.root?.server && (
-        <AlertMessage
-          type="error"
-          title="ورود ناموفق بود"
-          message={errors.root.server.message ?? "خطای ناشناخته"}
-          onClose={() => clearErrors("root.server")}
-          duration={5000}
-        />
+        <div className="mb-2 w-full max-w-sm">
+          <AlertMessage1
+            type="error"
+            message={errors.root.server.message ?? "خطای ناشناخته"}
+            onClose={() => clearErrors("root.server")}
+            icon={false}
+          />
+        </div>
       )}
 
       {/* Login Card */}

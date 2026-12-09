@@ -4,7 +4,6 @@ import {
   CalendarCog,
   CalendarDays,
   ClipboardList,
-  Home,
   LayoutDashboard,
   UserCog2,
 } from "lucide-react";
@@ -55,7 +54,7 @@ export const dashboardMenu: Record<UserRole, DashboardMenuItem[]> = {
     {
       title: "داشبورد",
       path: "/dashboard",
-      icon: Home,
+      icon: LayoutDashboard,
     },
     {
       title: "مدیریت کاربران",

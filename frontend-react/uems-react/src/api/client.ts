@@ -4,9 +4,6 @@ import { useAuthStore } from "../stores/authStore";
 
 const BASE_URL = `${import.meta.env.VITE_API_URL}/api/v1`;
 
-console.log("VITE_API_URL:", import.meta.env.VITE_API_URL);
-console.log("BASE_URL:", BASE_URL);
-
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {

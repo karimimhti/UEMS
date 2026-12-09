@@ -172,7 +172,7 @@ export default function MyEventsPage() {
           در حال دریافت اطلاعات...
         </div>
       ) : filteredRegistrations.length === 0 ? (
-        <div className="rounded-md border border-gray-200 bg-white py-16 text-center flex flex-col items-center">
+        <div className="rounded-md border border-dashed border-gray-300 bg-white py-16 text-center flex flex-col items-center">
           <CalendarDays size={23} className="text-gray-500 mb-2" />
 
           <p className="text-gray-400 text-sm">
