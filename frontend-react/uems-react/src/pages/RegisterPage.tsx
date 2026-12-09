@@ -27,8 +27,6 @@ import {
   type FieldOfStudy,
 } from "../constants/academic";
 
-// Validation schema
-
 const persianNameRegex = /^[\u0600-\u06FF\s]+$/;
 
 const removeInvalidNameCharacters = (value: string) =>
@@ -136,6 +134,7 @@ export default function RegisterPage() {
     setValue,
     setError,
     clearErrors,
+    trigger,
     formState: { errors },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
@@ -153,7 +152,6 @@ export default function RegisterPage() {
     },
   });
 
-  // Faculty and field selection
   const selectedFaculty = watch("faculty");
 
   const availableFields = getFieldsByFaculty(selectedFaculty);
@@ -166,19 +164,17 @@ export default function RegisterPage() {
       shouldDirty: true,
     });
 
-    // Reset field whenever faculty changes
     setValue("field_of_study", undefined as unknown as FieldOfStudy, {
-      shouldValidate: true,
       shouldDirty: true,
     });
+
+    clearErrors("field_of_study");
   };
 
-  // Error handling
   const closeServerError = useCallback(() => {
     clearErrors("root.server");
   }, [clearErrors]);
 
-  // Form submission
   const onSubmit = async (data: RegisterFormData) => {
     setIsSubmitting(true);
     clearErrors("root.server");
@@ -230,7 +226,6 @@ export default function RegisterPage() {
       dir="rtl"
       className="min-h-screen flex flex-col items-center justify-center bg-gray-100 px-4 py-10"
     >
-      {/* Server Error */}
       {errors.root?.server && (
         <AlertMessage1
           type="error"
@@ -241,7 +236,6 @@ export default function RegisterPage() {
       )}
 
       <div className="w-full max-w-xl border border-gray-200 bg-white rounded-md shadow-xs p-7">
-        {/* Header */}
         <div className="flex flex-col items-center text-center mb-9">
           <h1 className="text-[18px] font-bold text-gray-900 tracking-tight">
             ایجاد حساب کاربری
@@ -257,7 +251,6 @@ export default function RegisterPage() {
           className="space-y-5"
           noValidate
         >
-          {/* First name and last name */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className={labelClass}>نام</label>
@@ -316,9 +309,6 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Email and student number */}
-
-          {/* Email and phone number */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className={labelClass}>ایمیل</label>
@@ -378,7 +368,6 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Student number and national code */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className={labelClass}>شماره دانشجویی</label>
@@ -431,7 +420,6 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Faculty and  Field of study */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className={labelClass}>دانشکده</label>
@@ -474,6 +462,14 @@ export default function RegisterPage() {
                 <select
                   {...register("field_of_study")}
                   disabled={!selectedFaculty}
+                  onChange={(e) => {
+                    setValue("field_of_study", e.target.value as FieldOfStudy, {
+                      shouldDirty: true,
+                      shouldTouch: true,
+                    });
+                    clearErrors("field_of_study");
+                    trigger(["faculty", "field_of_study"]);
+                  }}
                   className={`${inputClass(!!errors.field_of_study)} pr-10 disabled:cursor-not-allowed cursor-pointer disabled:bg-gray-100 disabled:text-gray-400`}
                 >
                   <option value="">
@@ -496,7 +492,6 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Password and confirm password */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className={labelClass}>رمز عبور</label>
@@ -571,7 +566,6 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={isSubmitting}
