@@ -12,7 +12,7 @@ A university event management system built with FastAPI, React, TypeScript, and 
 
 ## Architecture
 
-The project follows a **Layered Architecture** with the Service Layer and Repository Pattern. This architecture separates responsibilities between different parts of the application and improves maintainability, testability, and scalability.
+The project follows a **layered MVC architecture**. The **Model** is represented by the SQLAlchemy entities and the Service Layer that encapsulates business rules, the **Controller** is implemented by the FastAPI routers that handle HTTP requests, and the **View** is the React frontend that consumes the REST API. Data access is further isolated through the Repository Pattern, keeping the layers loosely coupled and easy to test.
 
 ### Backend Architecture
 
