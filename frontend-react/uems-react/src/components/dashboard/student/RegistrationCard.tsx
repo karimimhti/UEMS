@@ -121,11 +121,11 @@ export default function RegistrationCard({
           </div>
 
           {/* Actions */}
-          <div className="flex shrink-0 flex-row gap-2 sm:flex-col">
+          <div className="flex shrink-0 flex-col gap-2">
             <button
               type="button"
               onClick={onView}
-              className="flex items-center cursor-pointer justify-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:bg-gray-50"
+              className="flex h-10 items-center cursor-pointer justify-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-600 transition hover:bg-gray-50"
             >
               جزئیات
               <ArrowLeft size={15} />
@@ -136,7 +136,7 @@ export default function RegistrationCard({
                 type="button"
                 onClick={onCancel}
                 disabled={processing}
-                className="flex items-center cursor-pointer justify-center gap-2 rounded-md border border-red-200 px-3 py-2 text-sm text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                className="flex h-10 items-center cursor-pointer justify-center gap-2 rounded-md border border-red-200 px-3 py-2 text-sm text-red-600 transition hover:bg-red-50 disabled:opacity-50"
               >
                 {processing ? (
                   <RefreshCw size={15} className="animate-spin" />
