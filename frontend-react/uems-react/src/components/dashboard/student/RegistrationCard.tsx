@@ -84,7 +84,7 @@ export default function RegistrationCard({
   return (
     <article className="bg-white border border-gray-200 rounded-md p-5 hover:scale-[102%] transition-all">
       <div className="flex flex-col gap-4">
-        <div className="flex flex-row justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
           <div className="">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
