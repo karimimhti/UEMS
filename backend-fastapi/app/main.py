@@ -4,7 +4,7 @@ from app.api import api_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="University Event Management API")
+app = FastAPI(title="Campus Events API")
 
 app.add_middleware(
     CORSMiddleware,

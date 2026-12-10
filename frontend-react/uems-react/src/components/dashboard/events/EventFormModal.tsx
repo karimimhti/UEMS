@@ -549,13 +549,6 @@ export default function EventFormModal({
             </div>
           </div>
 
-          {/* Timezone Information */}
-
-          <p className="text-xs text-gray-400">
-            تمام تاریخ‌ها و ساعت‌ها بر اساس منطقه زمانی تهران (Asia/Tehran)
-            محاسبه می‌شوند.
-          </p>
-
           {/* Location */}
 
           <div>

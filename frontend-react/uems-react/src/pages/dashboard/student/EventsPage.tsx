@@ -11,6 +11,7 @@ import {
   type EventWithCapacity,
 } from "../../../api/event";
 import EventCard from "../../../components/dashboard/student/EventCard";
+import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 
 const categories: EventCategory[] = [
   "کارگاه",
@@ -23,6 +24,7 @@ const categories: EventCategory[] = [
 const PAGE_SIZE = 9;
 
 export default function EventsPage() {
+  useDocumentTitle("رویدادهای آینده");
   const navigate = useNavigate();
 
   const [events, setEvents] = useState<EventWithCapacity[]>([]);

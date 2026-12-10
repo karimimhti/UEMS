@@ -148,7 +148,7 @@ export default function Navbar({
               className="w-full flex border-t border-gray-200/80 cursor-pointer items-center gap-3 px-4 py-2.5 text-sm text-gray-600 hover:bg-gray-100 transition-colors"
             >
               <UserRound size={17} />
-              حساب کاربری من
+              پروفایل من
             </button>
 
             <button

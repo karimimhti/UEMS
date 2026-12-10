@@ -26,6 +26,7 @@ import UserActionModal from "../../../components/dashboard/admin/UserActionModal
 import { AlertMessage1 } from "../../../components/AlertMessage";
 import UserFilters from "../../../components/dashboard/admin/UserFilters";
 import UserStats from "../../../components/dashboard/admin/UserStats";
+import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 import { useAuthStore } from "../../../stores/authStore";
 
 const PAGE_SIZE = 4;
@@ -43,6 +44,7 @@ type ActionModal = {
 } | null;
 
 export default function UsersPage() {
+  useDocumentTitle("مدیریت کاربران");
   const currentUser = useAuthStore((state) => state.user);
 
   const [users, setUsers] = useState<AdminUser[]>([]);

@@ -19,8 +19,10 @@ import MyEventsFilters, {
 } from "../../../components/dashboard/student/MyEventsFilters";
 import MyEventsSummary from "../../../components/dashboard/student/MyEventsSummary";
 import RegistrationCard from "../../../components/dashboard/student/RegistrationCard";
+import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 
 export default function MyEventsPage() {
+  useDocumentTitle("ثبت نام های من");
   const navigate = useNavigate();
 
   const [registrations, setRegistrations] = useState<MyRegistration[]>([]);

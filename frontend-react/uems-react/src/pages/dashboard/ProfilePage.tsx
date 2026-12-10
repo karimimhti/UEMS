@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import type { ReactNode } from "react";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useAuthStore } from "../../stores/authStore";
 
 const roleTitles = {
@@ -19,6 +20,7 @@ const roleTitles = {
 };
 
 export default function ProfilePage() {
+  useDocumentTitle("پروفایل من");
   const user = useAuthStore((state) => state.user);
 
   if (!user) {
@@ -37,7 +39,7 @@ export default function ProfilePage() {
   return (
     <div className="max-w-xl space-y-6">
       <div>
-        <h1 className="text-lg font-bold text-gray-800">حساب کاربری من</h1>
+        <h1 className="text-lg font-bold text-gray-800">پروفایل من</h1>
         <p className="mt-1 text-sm text-gray-500">
           اطلاعات حساب کاربری خود را مشاهده کنید.
         </p>

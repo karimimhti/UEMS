@@ -24,6 +24,7 @@ import {
 } from "../../../api/registrations";
 import { AlertMessage1 } from "../../../components/AlertMessage";
 import RegistrationCancelModal from "../../../components/dashboard/student/RegistrationCancelModal";
+import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 import { useAuthStore } from "../../../stores/authStore";
 
 // Formatters
@@ -129,6 +130,8 @@ export default function EventDetailPage() {
   useEffect(() => {
     void loadData();
   }, [loadData]);
+
+  useDocumentTitle(event?.title || "جزئیات رویداد");
 
   // Register
 

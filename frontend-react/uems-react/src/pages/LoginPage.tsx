@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 
 import { AlertMessage1 } from "../components/AlertMessage";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useAuthStore } from "../stores/authStore";
 
 // Validation Schema
@@ -32,6 +33,7 @@ interface LoginLocationState {
 }
 
 export function LoginPage() {
+  useDocumentTitle("ورود");
   const login = useAuthStore((s) => s.login);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const isLoading = useAuthStore((s) => s.isLoading);

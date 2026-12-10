@@ -26,6 +26,7 @@ import {
   type Faculty,
   type FieldOfStudy,
 } from "../constants/academic";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const persianNameRegex = /^[\u0600-\u06FF\s]+$/;
 
@@ -121,6 +122,7 @@ const registerSchema = z
 type RegisterFormData = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
+  useDocumentTitle("ثبت نام");
   const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);

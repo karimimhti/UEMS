@@ -20,6 +20,7 @@ import StudentEventDetailPage from "./pages/dashboard/student/EventDetailPage";
 import StudentEventsPage from "./pages/dashboard/student/EventsPage";
 import MyEventsPage from "./pages/dashboard/student/MyEventsPage";
 
+import { useEffect } from "react";
 import ProfilePage from "./pages/dashboard/ProfilePage";
 import { useAuthStore } from "./stores/authStore";
 
@@ -28,6 +29,12 @@ export default function App() {
   const logout = useAuthStore((s) => s.logout);
 
   const defaultRoute = "/dashboard";
+
+  useEffect(() => {
+    if (!document.title) {
+      document.title = "سامانه مدیریت رویدادهای دانشگاه";
+    }
+  }, []);
 
   return (
     <Routes>

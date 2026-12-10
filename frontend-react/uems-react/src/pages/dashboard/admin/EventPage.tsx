@@ -30,12 +30,14 @@ import EventFormModal from "../../../components/dashboard/events/EventFormModal"
 import EventParticipantsModal from "../../../components/dashboard/events/EventParticipantsModal";
 import EventsTable from "../../../components/dashboard/events/EventTable";
 import RegistrationRemoveModal from "../../../components/dashboard/events/RegistrationRemoveModal";
+import { useDocumentTitle } from "../../../hooks/useDocumentTitle";
 
 const PAGE_SIZE = 4;
 
 type ModalMode = "create" | "edit";
 
 export default function EventsPage() {
+  useDocumentTitle("مدیریت رویدادها");
   const [events, setEvents] = useState<EventWithCapacity[]>([]);
   const [total, setTotal] = useState(0);
 
