@@ -42,13 +42,12 @@ export default function EventFilters({
 }: EventFiltersProps) {
   return (
     <div className="bg-white border border-gray-200 rounded-md p-4">
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-        <div className="relative col-span-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="relative col-span-1 sm:col-span-2 lg:col-span-2 min-w-0">
           <Search
             size={19}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
           />
-
           <input
             type="text"
             value={search}
@@ -61,7 +60,7 @@ export default function EventFilters({
         <select
           value={mineOnly ? "mine" : "all"}
           onChange={(e) => onMineOnlyChange(e.target.value === "mine")}
-          className="w-full px-4 py-2.5 rounded-md cursor-pointer border border-gray-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="w-full min-w-0 px-4 py-2.5 rounded-md cursor-pointer border border-gray-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         >
           <option value="all">همه رویداد ها</option>
           <option value="mine">رویدادهای من</option>
@@ -72,10 +71,9 @@ export default function EventFilters({
           onChange={(e) =>
             onCategoryChange(e.target.value as EventCategory | "")
           }
-          className="w-full px-4 py-2.5 rounded-md cursor-pointer border border-gray-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="w-full min-w-0 px-4 py-2.5 rounded-md cursor-pointer border border-gray-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         >
-          <option value="">همه دسته‌بندی‌ ها</option>
-
+          <option value="">همه دسته‌ بندی‌ ها</option>
           {CATEGORIES.map((category) => (
             <option key={category} value={category}>
               {category}
@@ -86,10 +84,9 @@ export default function EventFilters({
         <select
           value={statusFilter}
           onChange={(e) => onStatusChange(e.target.value as EventStatus | "")}
-          className="w-full px-4 py-2.5 rounded-md cursor-pointer border border-gray-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="w-full min-w-0 px-4 py-2.5 rounded-md cursor-pointer border border-gray-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         >
           <option value="">همه وضعیت‌ ها</option>
-
           {Object.entries(STATUS_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
