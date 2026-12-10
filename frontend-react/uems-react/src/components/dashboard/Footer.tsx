@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
         <p>تمامی حقوق متعلق به سامانه مدیریت رویداد های دانشگاه است.</p>
 
-        <p dir="ltr">UEMS © 2026</p>
+        <p dir="ltr">Campus Events © 1405</p>
       </div>
     </footer>
   );

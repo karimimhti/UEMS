@@ -36,7 +36,7 @@ export default function Sidebar({
             <span className="hidden lg:inline">
               سامانه مدیریت رویدادهای دانشگاه
             </span>
-            <span className="lg:hidden">UEMS</span>
+            <span className="lg:hidden">Campus Events</span>
           </h1>
           <p className="text-xs text-gray-600">نسخه 1.0.0</p>
         </div>
