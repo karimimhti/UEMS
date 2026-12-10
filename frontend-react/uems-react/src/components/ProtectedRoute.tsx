@@ -19,7 +19,7 @@ export function ProtectedRoute({ children, allowedRoles }: Props) {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
-        <p className="text-gray-600">در حال بارگذاری...</p>
+        <p className="text-gray-600 text-right">در حال بارگذاری...</p>
       </div>
     );
   }
