@@ -179,19 +179,3 @@ def get_participants(
         event_id,
         current_user,
     )
-
-
-@router.delete(
-    "/admin/{registration_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-)
-def admin_remove_registration(
-    registration_id: int,
-    db: Annotated[Session, Depends(get_db)],
-    current_user: CurrentOrganizerOrAdmin,
-) -> None:
-    registration_service.admin_remove_registration(
-        db,
-        registration_id,
-        current_user,
-    )
