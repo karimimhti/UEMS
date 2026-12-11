@@ -40,13 +40,13 @@ The following diagram illustrates the overall architecture and communication bet
 ```mermaid
 flowchart TB
     subgraph Frontend["Frontend - React + TypeScript"]
-        UI["Pages & Components"]
+        UI["Pages and Components"]
         API["API Client"]
         UI --> API
     end
 
     subgraph Backend["Backend - FastAPI"]
-        ROUTER["API Layer<br/>Routes & Endpoints"]
+        ROUTER["API Layer<br/>Routes and Endpoints"]
         SCHEMA["Schema Layer<br/>Pydantic"]
         SERVICE["Service Layer<br/>Business Logic"]
         REPO["Repository Layer<br/>Data Access"]
