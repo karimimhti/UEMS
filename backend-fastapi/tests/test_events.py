@@ -9,12 +9,12 @@ from app.enums.user_role import UserRole
 from app.models.event import Event
 
 # --------------------------------------------------
-# Public Events
+# Events
 # --------------------------------------------------
 
 
-def test_list_events_success(client, event):
-    response = client.get("/api/v1/events")
+def test_list_events_success(client, event, student_auth_headers):
+    response = client.get("/api/v1/events", headers=student_auth_headers)
 
     assert response.status_code == 200
 
@@ -25,10 +25,11 @@ def test_list_events_success(client, event):
     assert data["total"] >= 1
 
 
-def test_list_events_search(client, event):
+def test_list_events_search(client, event, student_auth_headers):
     response = client.get(
         "/api/v1/events",
         params={"search": event.title},
+        headers=student_auth_headers,
     )
 
     assert response.status_code == 200
@@ -38,10 +39,11 @@ def test_list_events_search(client, event):
     assert any(item["id"] == event.id for item in data["items"])
 
 
-def test_list_events_filter_by_category(client, event):
+def test_list_events_filter_by_category(client, event, student_auth_headers):
     response = client.get(
         "/api/v1/events",
         params={"category": event.category.value},
+        headers=student_auth_headers,
     )
 
     assert response.status_code == 200
@@ -51,20 +53,18 @@ def test_list_events_filter_by_category(client, event):
     assert all(item["category"] == event.category.value for item in data["items"])
 
 
-def test_list_events_pagination(client, event):
+def test_list_events_pagination(client, event, student_auth_headers):
     response = client.get(
-        "/api/v1/events",
-        params={"skip": 0, "limit": 1},
+        "/api/v1/events", params={"skip": 0, "limit": 1}, headers=student_auth_headers
     )
 
     assert response.status_code == 200
     assert len(response.json()["items"]) <= 1
 
 
-def test_list_events_invalid_limit(client):
+def test_list_events_invalid_limit(client, student_auth_headers):
     response = client.get(
-        "/api/v1/events",
-        params={"limit": 0},
+        "/api/v1/events", params={"limit": 0}, headers=student_auth_headers
     )
 
     assert response.status_code == 422
