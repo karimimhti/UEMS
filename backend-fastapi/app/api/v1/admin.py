@@ -16,7 +16,22 @@ router = APIRouter(
 )
 
 
-@router.get("/users", response_model=UserList)
+@router.get(
+    "/users",
+    response_model=UserList,
+    summary="List all users",
+    description=(
+        "Return a paginated list of users, newest first. Admin access is required. "
+        "Results can be filtered by role and by a free-text search over first name, "
+        "last name, email, phone number, student number, and national code."
+    ),
+    responses={
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user does not have admin privileges."},
+    },
+)
 def list_users(
     db: Annotated[Session, Depends(get_db)],
     current_user: CurrentAdmin,
@@ -43,6 +58,27 @@ def list_users(
 @router.patch(
     "/users/{user_id}/role",
     response_model=UserRead,
+    summary="Update a user's role",
+    description=(
+        "Change the role of the specified user. Only 'Student' and 'Organizer' are "
+        "assignable. An admin cannot change their own role or the role of another admin. "
+        "When a Student is promoted to Organizer, all of their existing event "
+        "registrations are removed and any waitlisted users are promoted accordingly. "
+        "Admin access is required."
+    ),
+    responses={
+        400: {
+            "description": (
+                "Rule violation: trying to change your own role, targeting an admin, "
+                "or assigning a role other than Student/Organizer."
+            )
+        },
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user does not have admin privileges."},
+        404: {"description": "No user was found with the given ID."},
+    },
 )
 def update_user_role(
     user_id: int,
@@ -62,6 +98,24 @@ def update_user_role(
 @router.patch(
     "/users/{user_id}/active",
     response_model=UserRead,
+    summary="Activate or deactivate a user",
+    description=(
+        "Set the active status of the specified user. Deactivated users cannot log in. "
+        "An admin cannot change their own active status or that of another admin. "
+        "Admin access is required."
+    ),
+    responses={
+        400: {
+            "description": (
+                "Rule violation: trying to change your own status or targeting an admin."
+            )
+        },
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user does not have admin privileges."},
+        404: {"description": "No user was found with the given ID."},
+    },
 )
 def update_user_active(
     user_id: int,
@@ -81,6 +135,24 @@ def update_user_active(
 @router.delete(
     "/registrations/delete/{registration_id}",
     status_code=status.HTTP_204_NO_CONTENT,
+    summary="Delete a registration",
+    description=(
+        "Delete the specified registration. If the deleted registration was confirmed, "
+        "the next waitlisted user (if any) is automatically promoted to confirmed. "
+        "Registrations for events that have already started cannot be deleted. "
+        "Admin access is required. On success, no content is returned."
+    ),
+    responses={
+        400: {"description": "The event has already started; deletion is not allowed."},
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user does not have admin privileges."},
+        404: {
+            "description": "No registration or associated event was found with the given ID."
+        },
+        204: {"description": "Registration deleted successfully."},
+    },
 )
 def delete_registration(
     registration_id: int,

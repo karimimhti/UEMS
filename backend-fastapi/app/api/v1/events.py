@@ -27,9 +27,22 @@ router = APIRouter(
 @router.get(
     "",
     response_model=EventList,
+    summary="List upcoming events",
+    description=(
+        "Return a paginated list of upcoming (not yet started) events, newest first. "
+        "Each item includes confirmed count, waitlisted count, and remaining capacity. "
+        "Results can be filtered by category and by a free-text search. "
+    ),
+    responses={
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user does not have student privileges."},
+    },
 )
 def list_events(
     db: Annotated[Session, Depends(get_db)],
+    current_user: CurrentStudent,
     search: str | None = Query(default=None, max_length=200),
     category: EventCategory | None = Query(default=None),
     skip: int = Query(default=0, ge=0),
@@ -52,6 +65,23 @@ def list_events(
 @router.get(
     "/manage",
     response_model=EventList,
+    summary="List events for management",
+    description=(
+        "Return a paginated list of events for organizers and admins. "
+        "Organizers can list all events but may only manage their own; "
+        "admins can manage all events. Results can be filtered by category, "
+        "status (upcoming, ongoing, completed, cancelled), and restricted to "
+        "the current organizer's events via 'mine_only'."
+    ),
+    responses={
+        400: {"description": "Invalid event status value."},
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {
+            "description": "The current user does not have organizer or admin privileges."
+        },
+    },
 )
 def manage_events(
     db: Annotated[Session, Depends(get_db)],
@@ -83,6 +113,18 @@ def manage_events(
 @router.get(
     "/{event_id}",
     response_model=EventDetail,
+    summary="Get event details",
+    description=(
+        "Return full details of a specific event, including organizer information, "
+        "confirmed count, waitlisted count, and remaining capacity. "
+        "Authentication is required."
+    ),
+    responses={
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        404: {"description": "No event was found with the given ID."},
+    },
 )
 def get_event(
     event_id: int,
@@ -100,6 +142,18 @@ def get_event(
 @router.get(
     "/{event_id}/my-status",
     response_model=EventRegistrationStatus,
+    summary="Get the current user's registration status for an event",
+    description=(
+        "Return the authenticated user's registration status for the specified event "
+        "(e.g., confirmed, waitlisted, cancelled, or not registered), along with "
+        "position information when applicable."
+    ),
+    responses={
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        404: {"description": "No event was found with the given ID."},
+    },
 )
 def get_my_event_status(
     event_id: int,
@@ -119,6 +173,28 @@ def get_my_event_status(
     "",
     response_model=EventRead,
     status_code=status.HTTP_201_CREATED,
+    summary="Create a new event",
+    description=(
+        "Create a new event. Organizer or admin access is required. "
+        "Start and end times must include timezone information, both must be in the "
+        "future, and the end time must be after the start time. "
+        "The event's organizer is set to the current user."
+    ),
+    responses={
+        400: {
+            "description": (
+                "Invalid times: naive datetimes, start/end in the past, "
+                "or end time not after start time."
+            )
+        },
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {
+            "description": "The current user does not have organizer or admin privileges."
+        },
+        422: {"description": "Invalid input data."},
+    },
 )
 def create_event(
     payload: EventCreate,
@@ -135,6 +211,28 @@ def create_event(
 @router.patch(
     "/{event_id}",
     response_model=EventRead,
+    summary="Update an event",
+    description=(
+        "Update fields of an existing event. Organizers may only update their own "
+        "events; admins may update any event. Events that have already started cannot "
+        "be edited. If the capacity is changed, it cannot be less than the current "
+        "number of confirmed registrations. Increasing capacity automatically promotes "
+        "waitlisted users up to the new available slots."
+    ),
+    responses={
+        400: {
+            "description": (
+                "Rule violation: event already started, invalid times, "
+                "or new capacity below confirmed registrations."
+            )
+        },
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user is not allowed to manage this event."},
+        404: {"description": "No event was found with the given ID."},
+        422: {"description": "Invalid input data."},
+    },
 )
 def update_event(
     event_id: int,
@@ -153,6 +251,20 @@ def update_event(
 @router.post(
     "/{event_id}/cancel",
     response_model=EventRead,
+    summary="Cancel an event",
+    description=(
+        "Mark an event as cancelled. Organizers may only cancel their own events; "
+        "admins may cancel any event. An event that has already been cancelled or "
+        "has already started cannot be cancelled."
+    ),
+    responses={
+        400: {"description": "The event is already cancelled or has already started."},
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user is not allowed to manage this event."},
+        404: {"description": "No event was found with the given ID."},
+    },
 )
 def cancel_event(
     event_id: int,
@@ -168,6 +280,19 @@ def cancel_event(
 
 @router.get(
     "/{event_id}/participants",
+    summary="List event participants",
+    description=(
+        "Return the list of participants for the specified event, including both "
+        "confirmed and waitlisted registrations. Organizers may only access "
+        "participants of their own events; admins may access any event."
+    ),
+    responses={
+        401: {
+            "description": "Authentication credentials were not provided or are invalid."
+        },
+        403: {"description": "The current user is not allowed to manage this event."},
+        404: {"description": "No event was found with the given ID."},
+    },
 )
 def get_participants(
     event_id: int,
